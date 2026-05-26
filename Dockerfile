@@ -30,6 +30,10 @@ ENV PYTHONPATH=/app \
     SEC_USER_AGENT="FinancialSentimentEngine research@huggingface.co" \
     TRANSFORMERS_CACHE=/root/.cache/huggingface
 
+# Pre-ingest tickers at build time so they load instantly when the Space starts.
+# This also bakes the FinBERT model into the image, eliminating the cold-start download.
+RUN TOKENIZERS_PARALLELISM=false python -m scripts.ingest AAPL MSFT --quarters 8
+
 # HF Spaces public port
 EXPOSE 7860
 
